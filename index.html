@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>배추흰나비 생애 앱</title>
+
+<style>
+body {
+  margin: 0;
+  background: #e9eef3;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.phone {
+  width: 360px;
+  height: auto;
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: #4CAF50;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.content {
+  padding: 16px;
+}
+
+section {
+  display: none;
+}
+section.active {
+  display: block;
+}
+
+img {
+  width: 100%;
+  border-radius: 15px;
+  margin: 12px 0;
+}
+
+.btn {
+  border: none;
+  padding: 14px;
+  width: 100%;
+  margin: 6px 0;
+  font-size: 16px;
+  border-radius: 50px;
+  color: white;
+  cursor: pointer;
+}
+.green { background: #4CAF50; }
+.blue { background: #42A5F5; }
+.orange { background: #FF9800; }
+.purple { background: #9C27B0; }
+.gray { background: #78909C; }
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.result {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+</style>
+
+<script>
+function showScreen(id){
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function checkAnswer(inputId, correct){
+  const user = document.getElementById(inputId).value.trim().toLowerCase();
+  const board = document.getElementById(inputId + "_result");
+  if (user === correct.toLowerCase()) {
+    board.textContent = "정답! 😊";
+    board.style.color = "green";
+  } else {
+    board.textContent = "틀렸어요 😕";
+    board.style.color = "red";
+  }
+}
+</script>
+</head>
+
+<body>
+
+<div class="phone">
+  <div class="header">🦋 배추흰나비의 생애</div>
+
+  <div class="content">
+
+  <!-- 홈 -->
+  <section id="home" class="active">
+    <h2>학습 시작</h2>
+    <button class="btn green" onclick="showScreen('egg')">🥚 알</button>
+    <button class="btn blue" onclick="showScreen('larva')">🐛 애벌레</button>
+    <button class="btn orange" onclick="showScreen('pupa')">🌿 번데기</button>
+    <button class="btn purple" onclick="showScreen('adult')">🦋 나비</button>
+    <button class="btn gray" onclick="showScreen('quiz')">❓ 퀴즈</button>
+  </section>
+
+  <!-- 알 -->
+  <section id="egg">
+    <h2>🥚 알</h2>
+    <p>배추흰나비는 배추 잎 뒷면에 알을 낳아요.</p>
+    <iframe width="100%" height="200" src="https://www.youtube.com/embed/oJbdxOL91_8" frameborder="0" allowfullscreen></iframe>
+    <button class="btn blue" onclick="showScreen('larva')">다음 단계 →</button>
+    <button class="btn gray" onclick="showScreen('home')">홈</button>
+  </section>
+
+  <!-- 애벌레 -->
+  <section id="larva">
+    <h2>🐛 애벌레</h2>
+    <p>애벌레는 배추 잎을 먹으며 자라요.</p>
+    <iframe width="100%" height="200" src="https://www.youtube.com/embed/OL_3Hmaf3-I" frameborder="0" allowfullscreen></iframe>
+    <button class="btn orange" onclick="showScreen('pupa')">다음 단계 →</button>
+    <button class="btn green" onclick="showScreen('egg')">← 이전</button>
+  </section>
+
+  <!-- 번데기 -->
+  <section id="pupa">
+    <h2>🌿 번데기</h2>
+    <p>번데기 안에서 나비로 변해요.</p>
+    <!-- 영상은 위 단계 영상 참고하면서 응용해서 보세요 -->
+    <button class="btn purple" onclick="showScreen('adult')">다음 단계 →</button>
+    <button class="btn blue" onclick="showScreen('larva')">← 이전</button>
+  </section>
+
+  <!-- 나비 -->
+  <section id="adult">
+    <h2>🦋 나비</h2>
+    <p>나비는 꽃의 꿀을 먹고 다시 알을 낳아요.</p>
+    <button class="btn gray" onclick="showScreen('quiz')">퀴즈 풀기</button>
+    <button class="btn orange" onclick="showScreen('pupa')">← 이전</button>
+  </section>
+
+  <!-- 퀴즈 -->
+  <section id="quiz">
+    <h2>❓ 퀴즈</h2>
+
+    <p>1) 배추흰나비는 어디에 알을 낳을까요?</p>
+    <input type="text" id="q1" placeholder="정답을 입력해 보세요">
+    <button class="btn green" onclick="checkAnswer('q1','배추 잎 뒷면')">확인</button>
+    <div id="q1_result" class="result"></div>
+
+    <p>2) 애벌레는 무엇을 먹고 자랄까요?</p>
+    <input type="text" id="q2" placeholder="정답을 입력해 보세요">
+    <button class="btn blue" onclick="checkAnswer('q2','배추 잎')">확인</button>
+    <div id="q2_result" class="result"></div>
+
+    <button class="btn gray" onclick="showScreen('home')">홈으로</button>
+  </section>
+
+  </div>
+</div>
+
+</body>
+</html>
